@@ -12,3 +12,87 @@
 .route-icon #route-progress{stroke:#405b87;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
 .route-icon #route-dot{fill:#405b87}
 @media(max-width:650px){.project-label{padding-left:8px;padding-bottom:10px}.project-label small{font-size:9px;margin-left:0}.project-label.below-flag{padding-left:0}}
+
+/* Loading → deliberate entry → camera descent. */
+#welcome{position:fixed;inset:0;z-index:30;background:#fff;color:#444;display:grid;place-items:center;transition:opacity .75s ease,visibility .75s}
+#welcome[hidden]{display:none}
+.welcome-content{width:min(920px,92vw);display:flex;align-items:center;flex-direction:column;text-align:center;gap:clamp(28px,5.5vh,64px)}
+.welcome-name,.welcome-role{margin:0;font:600 clamp(22px,3.2vw,40px)/1.25 Arial,Helvetica,sans-serif;letter-spacing:.055em}
+.welcome-role{font-size:clamp(16px,2.7vw,34px)}
+.welcome-center{position:relative;width:320px;height:180px;display:grid;place-items:center}
+.loading-arcs{position:absolute;width:320px;height:140px;fill:none;stroke:#5f6368;stroke-width:.85;transition:opacity .5s,transform .65s}
+.arc-left{transform-origin:80px 70px;animation:arc-orbit 1.8s ease-in-out infinite alternate}
+.arc-right{transform-origin:240px 70px;animation:arc-orbit 1.8s ease-in-out infinite alternate-reverse}
+.loading-arcs path{stroke-dasharray:140 75;animation:arc-travel 2.6s linear infinite}
+#enter{position:relative;width:180px;height:180px;border:0;border-radius:50%;font:400 27px Arial;color:#777;opacity:0;visibility:hidden;transform:scale(.85);transition:opacity .7s,transform .8s,visibility .7s,color .3s}
+#enter svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:.9;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+#enter:hover{color:#303b52}
+#enter:hover svg{transform:rotate(30deg) scale(1.07)}
+#enter:focus-visible{outline:1px solid #405b87;outline-offset:12px}
+#load-status{position:absolute;bottom:10%;font:10px/1.5 Arial;letter-spacing:.16em;text-transform:uppercase;color:#8b8b8b;margin:0;transition:opacity .4s}
+body[data-stage=loading] .welcome-name,body[data-stage=loading] .welcome-role{opacity:0;transform:translateY(15px)}
+.welcome-name,.welcome-role{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+body[data-stage=ready] .loading-arcs{opacity:0;transform:scale(.65);pointer-events:none}
+body[data-stage=ready] #enter{opacity:1;visibility:visible;transform:scale(1)}
+body[data-stage=ready] #load-status{opacity:0}
+body[data-stage=entering] #welcome{opacity:0;visibility:hidden;pointer-events:none}
+body[data-stage=entering] .welcome-name{transform:translateY(-35px)}
+body[data-stage=entering] .welcome-role{transform:translateY(35px)}
+body[data-stage=entering] #enter{opacity:0;transform:scale(1.3)}
+#flight-title{position:fixed;z-index:1;top:38%;left:50%;font:700 clamp(60px,15vw,235px)/1 Arial;letter-spacing:.1em;color:#6490f1;pointer-events:none;opacity:0;white-space:nowrap;will-change:transform,opacity}
+header,footer{transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+body:not([data-stage=exploring]) header,body:not([data-stage=exploring]) footer{opacity:0;pointer-events:none;transform:translateY(12px)}
+body:not([data-stage=exploring]) #intro{opacity:0;visibility:hidden}
+body[data-mode=about] #intro{opacity:0;visibility:hidden}
+body[data-stage=loading] #labels,body[data-stage=ready] #labels{visibility:hidden}
+@keyframes arc-orbit{from{transform:rotate(-35deg)}to{transform:rotate(145deg)}}
+@keyframes arc-travel{to{stroke-dashoffset:-215}}
+
+/* The label scales with perspective; its two lines arrive after the cloth. */
+.project-label{transform-origin:top left;transform:translateY(var(--label-lift,0px)) scale(var(--label-scale,1));padding-left:20px;padding-bottom:28px;transition:opacity .18s;will-change:transform,left,top,opacity}
+.project-label strong{display:block;font-size:21px;font-weight:400;line-height:1.2}
+.project-label small{display:block;margin:8px 0 0;font-size:12px;line-height:1.3}
+.caption-line{display:block;overflow:hidden}
+.caption-line strong,.caption-line small{transform:translateY(115%);transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.caption-line small{transition-delay:.09s}
+.caption-visible .caption-line strong,.caption-visible .caption-line small{transform:translateY(0)}
+.caption-marker{position:absolute;top:7px;left:-4px;width:8px;height:8px;border-radius:50%;background:#46505c}
+.caption-marker:before,.caption-marker:after{content:'';position:absolute;inset:-4px;border:1px solid #46505c70;border-radius:50%}
+.caption-marker:after{inset:-8px;opacity:.4}
+.project-label:hover .caption-marker:after{animation:marker-pulse 1.5s ease-out infinite}
+.project-label.below-flag{padding-left:20px}
+@keyframes marker-pulse{to{transform:scale(1.7);opacity:0}}
+
+/* About stays inside the same world instead of covering it with a panel. */
+#about.about-scene{background:transparent;backdrop-filter:none;inset:0;z-index:5;padding:clamp(90px,13vh,170px) 12vw 100px;pointer-events:none}
+.about-copy{width:min(850px,100%);margin:0 auto;text-align:center;pointer-events:auto;animation:about-arrive 1s cubic-bezier(.16,1,.3,1) both}
+.about-eyebrow{font:10px Arial;letter-spacing:.22em;opacity:.5}
+.about-copy h2{font:400 clamp(30px,4vw,52px)/1.15 Arial;margin:24px 0 28px}
+.about-copy>p:not(.about-eyebrow){font:400 clamp(16px,2vw,25px)/1.6 Arial;margin:20px 0;color:#3f4748}
+.about-skills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 20px;margin:28px 0;font:10px Arial;letter-spacing:.12em;opacity:.6}
+.about-contacts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+.about-contacts a{background:#ffffffb8;border:1px solid #ffffff90;border-radius:40px;padding:12px 20px;font:12px Arial;transition:background .3s,transform .3s}
+.about-contacts a:hover{background:#fff;transform:translateY(-3px)}
+.about-stem{display:block;width:1px;height:80px;background:#505a6260;margin:22px auto 0}
+.about-close{position:absolute;right:5%;top:29%;pointer-events:auto;font-size:20px;color:#46505c}
+@keyframes about-arrive{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+.no-script{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:white;z-index:100;padding:24px;font:18px/2 Arial}
+@media(max-width:650px){.welcome-center{transform:scale(.8);height:145px}.welcome-content{gap:30px}.welcome-name{font-size:25px}.welcome-role{font-size:17px}#load-status{bottom:14%}.project-label strong{font-size:18px}.project-label small{font-size:10px}#about.about-scene{padding:120px 7vw 100px}.about-copy>p:not(.about-eyebrow){font-size:16px}.about-close{top:95px;right:7%}.about-stem{height:45px}#flight-title{font-size:21vw}}
+@media(prefers-reduced-motion:reduce){.loading-arcs path,.arc-left,.arc-right{animation:none}.welcome-name,.welcome-role,#welcome,#enter,header,footer{transition-duration:.15s}.about-copy{animation:none}.caption-line strong,.caption-line small{transition-duration:.1s}.project-label:hover .caption-marker:after{animation:none}}
+
+/* Final pacing and caption alignment. */
+body[data-stage=entering] .loading-arcs,body[data-stage=entering] #load-status{opacity:0;visibility:hidden}
+#flight-title{font-size:clamp(54px,11vw,150px);letter-spacing:.035em;top:36%}
+.project-label{border:0;padding:0 0 110px 22px;white-space:nowrap;max-width:none}
+.project-label::before{content:'';position:absolute;left:0;top:15px;width:1px;height:110px;background:#515d7455}
+.project-label strong{line-height:1.2;letter-spacing:-.02em}
+.project-label small{margin-top:8px;letter-spacing:.015em}
+.caption-marker{animation:marker-glimmer 6.8s ease-in-out infinite}
+.caption-marker:after{animation:marker-ring 6.8s ease-out infinite}
+.project-label:nth-child(2) .caption-marker,.project-label:nth-child(2) .caption-marker:after{animation-delay:1.4s}
+.project-label:nth-child(3) .caption-marker,.project-label:nth-child(3) .caption-marker:after{animation-delay:2.7s}
+.project-label:nth-child(4) .caption-marker,.project-label:nth-child(4) .caption-marker:after{animation-delay:4.2s}
+@keyframes marker-glimmer{0%,83%,100%{opacity:.85}89%{opacity:.25}94%{opacity:1}}
+@keyframes marker-ring{0%,81%,100%{transform:scale(1);opacity:.22}94%{transform:scale(1.65);opacity:0}}
+@media(max-width:650px){#flight-title{font-size:15vw}.project-label{padding-left:18px;padding-bottom:65px}.project-label::before{height:65px}.project-label.below-flag{padding-bottom:20px}.project-label.below-flag::before{height:40px}}
+@media(prefers-reduced-motion:reduce){.caption-marker,.caption-marker:after{animation:none}}
